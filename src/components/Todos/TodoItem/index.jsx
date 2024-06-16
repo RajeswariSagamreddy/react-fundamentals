@@ -1,0 +1,102 @@
+import clsx from "clsx";
+import styles from "./styles.module.css";
+import { useDispatch } from "react-redux";
+import {
+  setChecked,
+  setImportance,
+  setTitle,
+} from "../../../store/slices/todosSlice";
+import { IMPORTANCE } from "../../../contants";
+import { useState, useRef } from "react";
+import { useStateWithCallback } from "../../../hooks";
+import { deleteTodoThunk, saveTodoThunk } from "../../../store/thunks";
+import { Loader } from "../../Loader";
+
+export const TodoItem = (todo) => {
+  const [title, setTodoTitle] = useState(todo.title);
+  const [isEditMode, setIsEditMode] = useStateWithCallback(false);
+  const inputRef = useRef();
+
+  const dispatch = useDispatch();
+  const onChacked = () => {
+    dispatch(setChecked(todo.id));
+  };
+  const onImportanceClick = () => {
+    let newImportance = IMPORTANCE.LOW;
+
+    if (todo.importance === IMPORTANCE.LOW) {
+      newImportance = IMPORTANCE.MEDIUM;
+    } else if (todo.importance === IMPORTANCE.MEDIUM) {
+      newImportance = IMPORTANCE.HIGH;
+    }
+
+    dispatch(setImportance({ id: todo.id, importance: newImportance }));
+  };
+
+  const onTitleClick = () => {
+    setIsEditMode(true, () => {
+      inputRef.current.focus();
+    });
+  };
+
+  const handleSaveTitle = () => {
+    dispatch(setTitle({ id: todo.id, title }));
+    setIsEditMode(false);
+  };
+
+  const onSaveTodo = () => {
+    dispatch(saveTodoThunk(todo));
+  };
+
+  const onDelete = () => {
+    dispatch(deleteTodoThunk(todo));
+  };
+
+  return (
+    <div className={styles.todoItem} key={todo.id}>
+      <div>{todo.id}</div>
+      {todo.loading ? (
+        <Loader className={styles.loader} />
+      ) : (
+        <div className={styles.titleWrapper}>
+          {isEditMode ? (
+            <input
+              ref={inputRef}
+              type="text"
+              value={title}
+              onChange={(e) => {
+                console.log(e.target.value);
+                setTodoTitle(e.target.value);
+              }}
+              onBlur={handleSaveTitle}
+            />
+          ) : (
+            <div
+              onClick={onTitleClick}
+              className={clsx(styles.title, { [styles.done]: todo.completed })}
+            >
+              {todo.title}
+            </div>
+          )}
+        </div>
+      )}
+      <div>
+        <input type="checkbox" checked={todo.completed} onChange={onChacked} />
+      </div>
+      <div
+        className={clsx(styles[todo.importance], styles.importance)}
+        onClick={onImportanceClick}
+      >
+        {todo.importance}
+      </div>
+      <div className={styles.delete} onClick={onDelete}>
+        DELETE
+      </div>
+      {todo.changed && (
+        <button className={styles.saveButton} onClick={onSaveTodo}>
+          SAVE
+        </button>
+      )}
+    </div>
+  );
+};
