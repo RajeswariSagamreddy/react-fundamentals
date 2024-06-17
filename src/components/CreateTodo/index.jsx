@@ -1,12 +1,12 @@
 import { useState } from "react";
-import { IMPORTANCE } from "../../contants";
-import styles from "./styles.module.css";
 import { useDispatch, useSelector } from "react-redux";
-import { getIsLoadedSelector, getTodosSelector } from "../../store/selectors";
-import { createTodoId } from "../../utils/createTodoId";
-import { addTodoThunk } from "../../store/thunks";
 import { useNavigate } from "react-router-dom";
+import { addTodoThunk } from "../../store/thunks";
+import { getIsLoadedSelector, getTodosSelector } from "../../store/selectors";
+import { IMPORTANCE } from "../../contants";
+import { createTodoId } from "../../utils/createTodoId";
 import { Loader } from "../Loader";
+import styles from "./styles.module.css";
 
 const importanceList = [IMPORTANCE.LOW, IMPORTANCE.MEDIUM, IMPORTANCE.HIGH];
 
@@ -31,7 +31,6 @@ export const CreateTodo = () => {
   return isLoaded ? (
     <div className={styles.formContainer}>
       <h1>Create Todo</h1>
-
       <form className={styles.form} onSubmit={handleSubmit}>
         <label className={styles.label}>
           Title:

@@ -1,16 +1,17 @@
-import clsx from "clsx";
-import styles from "./styles.module.css";
+import { useState, useRef } from "react";
 import { useDispatch } from "react-redux";
+import clsx from "clsx";
+import { string, number, bool, oneOf } from "prop-types";
+import { IMPORTANCE } from "../../../contants";
 import {
   setChecked,
   setImportance,
   setTitle,
 } from "../../../store/slices/todosSlice";
-import { IMPORTANCE } from "../../../contants";
-import { useState, useRef } from "react";
-import { useStateWithCallback } from "../../../hooks";
 import { deleteTodoThunk, saveTodoThunk } from "../../../store/thunks";
+import { useStateWithCallback } from "../../../hooks";
 import { Loader } from "../../Loader";
+import styles from "./styles.module.css";
 
 export const TodoItem = (todo) => {
   const [title, setTodoTitle] = useState(todo.title);
@@ -99,4 +100,13 @@ export const TodoItem = (todo) => {
       )}
     </div>
   );
+};
+
+TodoItem.propTypes = {
+  id: number,
+  title: string,
+  changed: bool,
+  completed: bool,
+  loading: bool,
+  importance: oneOf([IMPORTANCE.LOW, IMPORTANCE.MEDIUM, IMPORTANCE.HIGH]),
 };

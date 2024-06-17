@@ -12,7 +12,6 @@ export const todosSlice = createSlice({
       items: payload,
     }),
     updateTodo: (state, { payload }) => {
-      console.log("payload", payload);
       state.items = state.items.map((item) => {
         if (
           item.title === payload.title &&

@@ -1,6 +1,6 @@
 import clsx from "clsx";
-import styles from "./styles.module.css";
 import { string } from "prop-types";
+import styles from "./styles.module.css";
 
 export const Loader = ({ className }) => (
   <div className={clsx(styles.loader, className)} />

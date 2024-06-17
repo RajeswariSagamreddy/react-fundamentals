@@ -1,7 +1,7 @@
-import { IMPORTANCE } from "../contants";
+import { IMPORTANCE, TODO_API_URL } from "../contants";
 
 export const fetchTodosService = async () => {
-  const response = await fetch("https://jsonplaceholder.typicode.com/todos");
+  const response = await fetch(TODO_API_URL);
   const data = await response.json();
 
   const importanceMapping = {
@@ -33,7 +33,7 @@ export const fetchTodosService = async () => {
 };
 
 export const updateTodoService = async (todo) => {
-  return fetch("https://jsonplaceholder.typicode.com/todos", {
+  return fetch(TODO_API_URL, {
     method: "POST",
     body: JSON.stringify(todo),
     headers: {
@@ -43,7 +43,7 @@ export const updateTodoService = async (todo) => {
 };
 
 export const createTodoService = async (todo) => {
-  return fetch("https://jsonplaceholder.typicode.com/todos", {
+  return fetch(TODO_API_URL, {
     method: "POST",
     body: JSON.stringify(todo),
     headers: {
@@ -53,7 +53,7 @@ export const createTodoService = async (todo) => {
 };
 
 export const deleteTodoService = async (todo) => {
-  return fetch("https://jsonplaceholder.typicode.com/todos", {
+  return fetch(TODO_API_URL, {
     method: "POST",
     body: JSON.stringify(todo),
     headers: {

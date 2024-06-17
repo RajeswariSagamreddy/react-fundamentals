@@ -1,8 +1,8 @@
+import { useDispatch } from "react-redux";
 import { useNavigate } from "react-router-dom";
+import { setToken } from "../../store/slices/userSlice";
 import { useInput } from "../../hooks/useInput";
 import { LocalStorageUtil } from "../../utils/LocalStorage";
-import { useDispatch } from "react-redux";
-import { setToken } from "../../store/slices/userSlice";
 import styles from "./styles.module.css";
 
 export const Login = () => {

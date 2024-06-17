@@ -12,5 +12,3 @@ Open [http://localhost:3000](http://localhost:3000) to view it in the browser.
 ### `npm run test:local` - command will reload tests if you make edits
 
 ### `npm run test:coverage` - command will print in terminal current tests coverage
-
-### Please, store your tests in `./src/tests` folder

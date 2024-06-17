@@ -8,11 +8,7 @@ export const Todos = () => {
   const isLoaded = useSelector(getIsLoadedSelector);
 
   return isLoaded ? (
-    <div>
-      {todos?.map((todo) => (
-        <TodoItem {...todo} key={todo.id} />
-      ))}
-    </div>
+    todos?.map((todo) => <TodoItem {...todo} key={todo.id} />)
   ) : (
     <Loader />
   );
