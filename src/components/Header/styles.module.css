@@ -1,0 +1,12 @@
+.root {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 60px;
+  background-color: aliceblue;
+  font-size: 24px;
+
+  > a {
+    margin: 0 10px;
+  }
+}
