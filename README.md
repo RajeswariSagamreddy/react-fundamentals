@@ -4,7 +4,7 @@
 
 ## How to start writing tests
 
-### `npm intall` - command will install all necessary dependencies
+### `npm install` - command will install all necessary dependencies
 
 ### `npm run start` - command will start the app you should test 
 Open [http://localhost:3000](http://localhost:3000) to view it in the browser.
